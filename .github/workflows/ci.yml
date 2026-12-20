@@ -1,4 +1,4 @@
-name: Flask Application CI Pipeline
+name: Flask Application CI/CD Pipeline
 
 on:
   push:
@@ -8,8 +8,12 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
-  build-and-test:
+  build-test-publish:
     runs-on: ubuntu-latest
 
     steps:
@@ -33,3 +37,18 @@ jobs:
       - name: Build Docker Image
         run: |
           docker build -t azure-devops-flask:latest .
+
+      - name: Log in to GitHub Container Registry
+        if: github.event_name == 'push'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Tag Docker Image
+        if: github.event_name == 'push'
+        run: |
+          docker tag azure-devops-flask:latest ghcr.io/${{ github.repository_owner }}/azure-devops-flask:latest
+
+      - name: Push Docker Image
+        if: github.event_name == 'push'
+        run: |
+          docker push ghcr.io/${{ github.repository_owner }}/azure-devops-flask:latest
