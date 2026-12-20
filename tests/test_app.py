@@ -14,7 +14,7 @@ def test_home_endpoint(client):
     response = client.get("/")
 
     assert response.status_code == 200
-    assert b"Azure DevOps CI/CD Pipeline Project" in response.data
+    assert b"End-to-End CI/CD Pipeline Project" in response.data
 
 
 def test_health_endpoint(client):
@@ -28,4 +28,6 @@ def test_info_endpoint(client):
     response = client.get("/info")
 
     assert response.status_code == 200
-    assert "Azure Kubernetes Service" in response.json["deployment_targets"]
+    assert response.json["platform"] == "GitHub Actions"
+    assert response.json["container_registry"] == "GitHub Container Registry"
+    assert "Kubernetes Deployment" in response.json["deployment_targets"]

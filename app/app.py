@@ -7,7 +7,7 @@ app = Flask(__name__)
 @app.route("/")
 def home():
     return jsonify({
-        "message": "Azure DevOps CI/CD Pipeline Project",
+        "message": "End-to-End CI/CD Pipeline Project",
         "status": "Application Running Successfully",
         "technology": "Python Flask",
         "version": "1.0.0"
@@ -26,11 +26,14 @@ def health():
 def info():
     return jsonify({
         "project": "End-to-End CI/CD Pipeline",
-        "platform": "Microsoft Azure",
+        "platform": "GitHub Actions",
+        "container_registry": "GitHub Container Registry",
+        "deployment_platform": "Docker Desktop Kubernetes",
         "deployment_targets": [
-            "Azure App Service",
-            "Azure Virtual Machine",
-            "Azure Kubernetes Service"
+            "Docker Containers",
+            "Kubernetes Deployment",
+            "Kubernetes NodePort Service",
+            "Kubernetes Horizontal Pod Autoscaler"
         ]
     }), 200
 
